@@ -1,5 +1,6 @@
 from django.db import models
 
+
 # Create your models here.
 class User(models.Model):
     firstname = models.CharField(max_length=20)
@@ -20,6 +21,9 @@ class Country(models.Model):
     abreviation = models.CharField(max_length=10, blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    status = models.BooleanField(default=True)
+    def __str__(self):
+        return f"{self.name} {self.abrev} {'active' if self.status else 'inactive'} "
 
 
 class City(models.Model):
@@ -37,3 +41,4 @@ class Departament(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     deleted_at = models.DateTimeField(blank=True, null=True)
+ 
